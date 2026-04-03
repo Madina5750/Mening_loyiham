@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurilish Loyihasi Boshqaruvi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 30px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        
+        .forms-container { display: flex; gap: 25px; margin-bottom: 40px; flex-wrap: wrap; }
+        .form-card { flex: 1; min-width: 300px; background: #fff; border: 1px solid #e1e4e8; padding: 20px; border-radius: 12px; transition: 0.3s; }
+        .form-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .form-card h3 { margin-top: 0; color: #34495e; border-left: 5px solid #3498db; padding-left: 10px; }
+        
+        input, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.2s; }
+        .btn-save-ishchi { background-color: #27ae60; color: white; }
+        .btn-save-ishchi:hover { background-color: #219150; }
+        .btn-save-mat { background-color: #2980b9; color: white; }
+        .btn-save-mat:hover { background-color: #2471a3; }
+        
+        .list-section { margin-top: 30px; padding: 20px; border-top: 2px solid #eee; }
+        .list-item { background: #f8f9fa; padding: 12px 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #bdc3c7; }
+        .list-item:hover { background: #f1f3f5; }
+        
+        .delete-link { color: #e74c3c; text-decoration: none; font-weight: bold; font-size: 18px; padding: 5px 10px; border-radius: 5px; }
+        .delete-link:hover { background: #fdeaea; color: #c0392b; }
+        
+        .badge { background: #3498db; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏗️ Qurilish Loyihasi Boshqaruvi</h1>
+
+    <div class="forms-container">
+        <div class="form-card">
+            <h3>👷 Yangi Ishchi</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ i_form.as_p }}
+                <button type="submit" name="ishchi_qoshish" class="btn-save-ishchi">Saqlash</button>
+            </form>
+        </div>
+
+        <div class="form-card">
+            <h3>📦 Yangi Material</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ m_form.as_p }}
+                <button type="submit" name="material_qoshish" class="btn-save-mat">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="list-section">
+        <h2>👥 Ishchilar Ro'yxati</h2>
+        {% for ishchi in ishchilar %}
+            <div class="list-item">
+                <span><strong>✅ {{ ishchi.ism_sharif }}</strong> — {{ ishchi.lavozimi }} <span class="badge">{{ ishchi.kunlik_maosh }} so'm</span></span>
+                <a href="{% url 'ishchi_ochirish' ishchi.id %}" class="delete-link" title="O'chirish">❌</a>
+            </div>
+        {% empty %}
+            <p>Hozircha ishchilar yo'q.</p>
+        {% endfor %}
+
+        <h2 style="margin-top: 40px;">🧱 Ombor (Materiallar)</h2>
+        {% for mat in materiallar %}
+            <div class="list-item" style="border-left-color: #2980b9;">
+                <span><strong>🔹 {{ mat.nomi }}</strong>: {{ mat.miqdori }} {{ mat.birligi }}</span>
+                <a href="{% url 'material_ochirish' mat.id %}" class="delete-link" title="O'chirish">❌</a>
+            </div>
+        {% empty %}
+            <p>Hozircha materiallar yo'q.</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
